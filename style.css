@@ -148,3 +148,6 @@ input,button{font:inherit;caret-color:var(--accent)}
 .check{margin-top:26px;padding:18px 20px;border:2px solid #B83A12;border-radius:12px;background:#fff}
 .check p{margin:0}
 .check .cta{margin-top:14px}
+
+.done{max-width:620px;padding:56px 0 40px}
+.done p{margin-top:14px}
