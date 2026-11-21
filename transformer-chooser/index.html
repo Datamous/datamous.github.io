@@ -101,6 +101,9 @@
       .then(function (d) {
         if (d && d.status === 'success') {
           location.href = '/transformer-chooser/thanks/?start=1';
+        } else if (d && d.status === 'quarantined' && /^https:\/\/app\.kit\.com\/forms\/guards\/[\w-]+$/.test(d.url || '')) {
+          // Kit wants a quick security check: the download still starts, the thanks page links to the check
+          location.href = '/transformer-chooser/thanks/?start=1&check=' + encodeURIComponent(d.url);
         } else {
           var m = d && d.errors && d.errors.messages && d.errors.messages.join(' ');
           fail(m || 'Something went wrong. Try again in a moment.');

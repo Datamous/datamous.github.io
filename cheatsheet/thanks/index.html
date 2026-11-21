@@ -29,6 +29,10 @@
       Download the cheat sheet
     </a>
     <p class="fine">PDF · 2 US Letter pages · 105 KB. Prints fine on A4 too. Bookmark this page to download it again.</p>
+    <div class="check" id="check" hidden>
+      <p><strong>One more step to join the emails.</strong> Our email service asks you to confirm you're not a robot. It takes a few seconds and opens in a new tab.</p>
+      <a class="cta" id="check-link" href="#" target="_blank" rel="noopener">Confirm my sign-up</a>
+    </div>
     <div class="review" id="review" hidden>
       <img class="review-book" src="/book-master-data-cleaning.webp" alt="" width="600" height="960">
       <div class="review-body">
@@ -75,6 +79,11 @@
 // Show the review ask only once the download has started (auto or by click).
 function showReview() { setTimeout(function () { document.getElementById('review').hidden = false; }, 1200); }
 document.getElementById('dl').addEventListener('click', showReview);
+var check = new URLSearchParams(location.search).get('check');
+if (check && /^https:\/\/app\.kit\.com\/forms\/guards\/[\w-]+$/.test(check)) {
+  document.getElementById('check-link').href = check;
+  document.getElementById('check').hidden = false;
+}
 if (/[?&]start=1/.test(location.search)) {
   document.getElementById('dl').click();
   document.getElementById('started').hidden = false;

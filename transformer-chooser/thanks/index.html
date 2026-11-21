@@ -29,6 +29,10 @@
       Download the cheat sheet
     </a>
     <p class="fine">PDF · 1 US Letter page · 68 KB. Prints fine on A4 too. Bookmark this page to download it again.</p>
+    <div class="check" id="check" hidden>
+      <p><strong>One more step to join the emails.</strong> Our email service asks you to confirm you're not a robot. It takes a few seconds and opens in a new tab.</p>
+      <a class="cta" id="check-link" href="#" target="_blank" rel="noopener">Confirm my sign-up</a>
+    </div>
   </div>
   <picture class="lp-art">
     <source media="(max-width:760px)" srcset="/transformer-chooser/mockup-720.webp">
@@ -60,6 +64,11 @@
 </footer>
 </div>
 <script>
+var check = new URLSearchParams(location.search).get('check');
+if (check && /^https:\/\/app\.kit\.com\/forms\/guards\/[\w-]+$/.test(check)) {
+  document.getElementById('check-link').href = check;
+  document.getElementById('check').hidden = false;
+}
 if (/[?&]start=1/.test(location.search)) {
   document.getElementById('dl').click();
   document.getElementById('started').hidden = false;
