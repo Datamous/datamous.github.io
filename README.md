@@ -2,7 +2,7 @@
 
 The Datamous website (GitHub Pages).
 
-- `/` home page: free cheat sheet + books
+- `/` home page: the books, as a shelf in reading order (no cheat sheets: those are bonuses each book links to directly). To add a book, copy one `<article class="shelf-book">` in `index.html` with its tracked Website link in `href` and YouTube link in `data-yt` (from `attribution-links.md`), and add its cover as `book-<name>.webp` (600x960). Share image: `og-books.jpg` (`og.jpg` belongs to /cheatsheet/).
 - `/cheatsheet/` the link printed in the book: sign-up page. The form posts to Kit (form ID 10077352); to switch email tools, change the form `action` in `cheatsheet/index.html`.
 - `/cheatsheet/thanks/` download page: the sign-up form sends people here right after they enter their email (`?start=1` starts the PDF download; no confirmation email, Kit auto-confirms) (`cheatsheet/pandas-data-cleaning-cheat-sheet.pdf`, built in the book project's `marketing/cheatsheet/`). Not indexed by search engines.
 - `cheatsheet/email-hero.jpg` image in the Kit confirmation email (made by the book project's `marketing/cheatsheet/make_email_image.py`). That email is switched off for now (instant download), so the image is only kept for later.
